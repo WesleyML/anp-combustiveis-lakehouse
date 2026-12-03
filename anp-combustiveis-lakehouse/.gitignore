@@ -1,0 +1,17 @@
+data/*
+!data/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+.env
+.databricks/
+.idea/
+.vscode/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+*.csv
+*.xlsx
+!tests/data/*.csv
