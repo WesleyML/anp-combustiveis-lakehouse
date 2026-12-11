@@ -2,7 +2,7 @@
 bundle:
   name: anp-combustiveis-lakehouse
 
-include:
+include:  
   - resources/jobs/*.yml
 
 variables:
@@ -16,7 +16,7 @@ targets:
     default: true
     workspace:
       host: https://dbc-f963a4c9-149a.cloud.databricks.com
-      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+      root_path: ~/Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: anp_dev
 
