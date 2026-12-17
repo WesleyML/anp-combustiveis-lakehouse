@@ -1,0 +1,33 @@
+# A sample job for default_python.
+
+resources:
+  jobs:
+    pipeline_anp:
+      name: pipeline_anp
+
+
+      email_notifications:
+        on_failure:
+          - wesley.lima@foursys.com.br
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        - task_key: discovery_data
+          description: "Lê a página da ANP e descobre os links para download dos arquivos desejados"
+          notebook_task:
+            notebook_path: ../notebooks/01_discovery_data.ipynb
+            base_parameters:
+              filter_keywords: "dsas,ca-"
+
+        - task_key: extract_data
+          description: "Extrai os dados do site da ANP através dos links descobertos na task discovery_data"
+          depends_on:
+            - task_key: discovery_data
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ../notebooks/02_extract_data.ipynb

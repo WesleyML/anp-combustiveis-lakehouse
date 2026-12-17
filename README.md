@@ -22,6 +22,7 @@ CREATE SCHEMA IF NOT EXISTS anp_dev.bronze;
 CREATE SCHEMA IF NOT EXISTS anp_dev.silver;
 CREATE SCHEMA IF NOT EXISTS anp_dev.gold;
 CREATE VOLUME IF NOT EXISTS anp_dev.landing.anp_raw;
+CREATE SCHEMA IF NOT EXISTS anp_dev.control;
 ```
 
 ## Desenvolvimento local
