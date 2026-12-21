@@ -27,3 +27,9 @@ targets:
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: anp_prod
+
+artifacts:
+  anp_package:
+    type: whl
+    build: python -m build
+    path: .

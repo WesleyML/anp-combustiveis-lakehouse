@@ -5,6 +5,12 @@ resources:
     pipeline_anp:
       name: pipeline_anp
 
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies:
+              - ../../dist/anp_combustiveis-0.1.0-py3-none-any.whl
 
       email_notifications:
         on_failure:
