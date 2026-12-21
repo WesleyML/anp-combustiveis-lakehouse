@@ -3,7 +3,7 @@ from databricks.sdk.runtime import dbutils
 
 @dataclass(frozen=True)
 class Settings:
-    catalog: str = dbutils.widgets.get("catalog")
+    catalog: str 
     schema_landing: str = "landing"
     schema_bronze: str = "bronze"
     schema_silver: str = "silver"
