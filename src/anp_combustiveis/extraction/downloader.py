@@ -1,6 +1,6 @@
 from pathlib import Path
 import requests
-from src.anp_combustiveis.utils.logger import get_logger
+from anp_combustiveis.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
