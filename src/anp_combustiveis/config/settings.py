@@ -1,12 +1,14 @@
 from dataclasses import dataclass
+from databricks.sdk.runtime import dbutils
 
 @dataclass(frozen=true)
 class Settings:
-    catalog: str
+    catalog: str = dbutils.widgets.get("catalog")
     schema_landing: str = "landing"
     schema_bronze: str = "bronze"
     schema_silver: str = "silver"
     schema_gold: str = "gold"
+    schema_control: str = "control"
 
     @property 
     def landing(self):
@@ -21,10 +23,9 @@ class Settings:
         return f"{self.catalog}.{self.schema_silver}"
 
     @property 
-    def bronze(self):
+    def gold(self):
         return f"{self.catalog}.{self.schema_gold}"
 
-CONFIGS = {
-    "dev": Settings(catalog = "anp_dev")
-    "prod": Settings(catalog = "anp_prod")
-}
+    @property 
+    def control(self):
+        return f"{self.catalog}.{self.schema_control}"

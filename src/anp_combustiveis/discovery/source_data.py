@@ -2,7 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 
 
-def discover_links_csv(url_pagina: str) -> list[str]:
+def discover_links_arq(url_pagina: str) -> list[str]:
 
     response = requests.get(url_pagina, timeout=60)
     response.raise_for_status()
@@ -18,7 +18,7 @@ def discover_links_csv(url_pagina: str) -> list[str]:
 
         href = tag["href"]
 
-        if href.lower().endswith(".csv"):
+        if href.lower().endswith((".csv", ".xls", ".xlsx")):
             links.append(href)
 
     return links

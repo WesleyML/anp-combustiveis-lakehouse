@@ -23,6 +23,16 @@ CREATE SCHEMA IF NOT EXISTS anp_dev.silver;
 CREATE SCHEMA IF NOT EXISTS anp_dev.gold;
 CREATE VOLUME IF NOT EXISTS anp_dev.landing.anp_raw;
 CREATE SCHEMA IF NOT EXISTS anp_dev.control;
+CREATE TABLE IF NOT EXISTS anp_dev.control.extraction_files (
+    file_name STRING NOT NULL,
+    url STRING NOT NULL,
+    status STRING NOT NULL,
+    granularity_level STRING NOT NULL,
+    discovered_at TIMESTAMP,
+    downloaded_at TIMESTAMP,
+    error_message STRING
+)
+USING DELTA;
 ```
 
 ## Desenvolvimento local

@@ -13,21 +13,39 @@ resources:
       parameters:
         - name: catalog
           default: ${var.catalog}
-        - name: schema
-          default: ${var.schema}
 
       tasks:
         - task_key: discovery_data
           description: "Lê a página da ANP e descobre os links para download dos arquivos desejados"
           notebook_task:
-            notebook_path: ../notebooks/01_discovery_data.ipynb
-            base_parameters:
-              filter_keywords: "dsas,ca-"
+            notebook_path: ../../notebooks/01_discovery_data.ipynb
 
-        - task_key: extract_data
-          description: "Extrai os dados do site da ANP através dos links descobertos na task discovery_data"
+        - task_key: extract_data_semestral
+          description: "Extrai os dados armazenados em arquivos semestrais do site da ANP através dos links descobertos na task discovery_data"
           depends_on:
             - task_key: discovery_data
           run_if: ALL_SUCCESS
           notebook_task:
-            notebook_path: ../notebooks/02_extract_data.ipynb
+            notebook_path: ../../notebooks/02_extract_data.ipynb
+            base_parameters:
+              granularity_level: SEMESTRAL
+        
+        - task_key: extract_data_mensal
+          description: "Extrai os dados armazenados em arquivos mensais do site da ANP através dos links descobertos na task discovery_data"
+          depends_on:
+            - task_key: discovery_data
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ../../notebooks/02_extract_data.ipynb
+            base_parameters:
+              granularity_level: MENSAL
+
+        - task_key: extract_data_ultimas4semanas
+          description: "Extrai os dados das últimas 4 semanas do site da ANP através dos links descobertos na task discovery_data"
+          depends_on:
+            - task_key: discovery_data
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ../../notebooks/02_extract_data.ipynb
+            base_parameters:
+              granularity_level: ULTIMAS4SEMANAS
