@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from databricks.sdk.runtime import dbutils
 
-@dataclass(frozen=true)
+@dataclass(frozen=True)
 class Settings:
     catalog: str = dbutils.widgets.get("catalog")
     schema_landing: str = "landing"
