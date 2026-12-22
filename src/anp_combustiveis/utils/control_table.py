@@ -1,6 +1,7 @@
 from delta.tables import DeltaTable
-from pyspark.sql.types import StructType, StructField, StringType
+from pyspark.sql.types import StructType, StructField, StringType , TimestampType
 from pyspark.sql import functions as F
+from datetime import datetime, timezone
 
 
 def insert_discovered_files(spark, table_name, urls, granularity_level):
@@ -20,7 +21,7 @@ def insert_discovered_files(spark, table_name, urls, granularity_level):
         StructField("error_message", StringType(), True)
 ])
 
-    data = [("".join(url.split("/")[-2:]), url, "PENDING", granularity_level, F.current_timestamp(), None, None) for url in urls]
+    data = [("".join(url.split("/")[-2:]), url, "PENDING", granularity_level, datetime.now(timezone.utc), None, None) for url in urls]
 
     df = spark.createDataFrame(data, schema)
 
@@ -43,6 +44,7 @@ def get_pending_files(spark, table_name, granularity_level):
         spark.table(table_name)
         .filter(
             (F.col("status") == "PENDING") &
+            (F.col("status") == "ERROR") &
             (F.col("granularity_level") == granularity_level)
         )
         .select("url")

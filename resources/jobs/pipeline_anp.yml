@@ -23,11 +23,13 @@ resources:
       tasks:
         - task_key: discovery_data
           description: "Lê a página da ANP e descobre os links para download dos arquivos desejados"
+          environment_key: default
           notebook_task:
             notebook_path: ../../notebooks/01_discovery_data.ipynb
 
         - task_key: extract_data_semestral
           description: "Extrai os dados armazenados em arquivos semestrais do site da ANP através dos links descobertos na task discovery_data"
+          environment_key: default
           depends_on:
             - task_key: discovery_data
           run_if: ALL_SUCCESS
@@ -38,6 +40,7 @@ resources:
         
         - task_key: extract_data_mensal
           description: "Extrai os dados armazenados em arquivos mensais do site da ANP através dos links descobertos na task discovery_data"
+          environment_key: default
           depends_on:
             - task_key: discovery_data
           run_if: ALL_SUCCESS
@@ -48,6 +51,7 @@ resources:
 
         - task_key: extract_data_ultimas4semanas
           description: "Extrai os dados das últimas 4 semanas do site da ANP através dos links descobertos na task discovery_data"
+          environment_key: default
           depends_on:
             - task_key: discovery_data
           run_if: ALL_SUCCESS

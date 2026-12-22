@@ -18,7 +18,7 @@ def discover_links_arq(url_pagina: str) -> list[str]:
 
         href = tag["href"]
 
-        if href.lower().endswith((".csv", ".xls", ".xlsx")):
+        if href.lower().endswith((".csv", ".xls", ".xlsx","zip")):
             links.append(href)
 
     return links

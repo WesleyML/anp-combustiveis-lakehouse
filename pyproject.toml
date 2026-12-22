@@ -1,10 +1,11 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "anp-combustiveis"
 version = "0.1.0"
+description = "Projeto ANP Combustíveis Lakehouse"
 requires-python = ">=3.10"
 
 [tool.setuptools.packages.find]

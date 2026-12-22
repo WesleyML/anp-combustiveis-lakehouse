@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from databricks.sdk.runtime import dbutils
 
 @dataclass(frozen=True)
 class Settings:

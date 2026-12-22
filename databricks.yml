@@ -31,6 +31,6 @@ targets:
 artifacts:
   anp_package:
     type: whl
-    build: python -m build
+    build: python -m build --wheel
     path: .
     dynamic_version: true
