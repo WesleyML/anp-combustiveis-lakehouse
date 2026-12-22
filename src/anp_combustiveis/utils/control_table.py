@@ -21,7 +21,7 @@ def insert_discovered_files(spark, table_name, urls, granularity_level):
         StructField("error_message", StringType(), True)
 ])
 
-    data = [("".join(url.split("/")[-2:]), url, "PENDING", granularity_level, datetime.now(timezone.utc), None, None) for url in urls]
+    data = [(url.split("/")[-1], url, "PENDING", granularity_level, datetime.now(timezone.utc), None, None) for url in urls]
 
     df = spark.createDataFrame(data, schema)
 
@@ -43,8 +43,7 @@ def get_pending_files(spark, table_name, granularity_level):
     return (
         spark.table(table_name)
         .filter(
-            (F.col("status") == "PENDING") &
-            (F.col("status") == "ERROR") &
+            (F.col("status").isin("PENDING", "ERROR")) &
             (F.col("granularity_level") == granularity_level)
         )
         .select("url")

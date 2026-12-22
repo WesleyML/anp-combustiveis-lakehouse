@@ -1,5 +1,6 @@
 import urllib
 from anp_combustiveis.utils.logger import get_logger
+from pathlib import Path
 
 logger = get_logger(__name__)
 
@@ -7,18 +8,18 @@ logger = get_logger(__name__)
 def download_file(
     url: str,
     destination: str,
-) -> bool:
-    """
-    Faz download de um arquivo.
+):
 
-    Retorna:
-        True  -> arquivo baixado
-        False -> arquivo inexistente ou inválido
-    """
 
     logger.info(f"Iniciando download: {url}")
 
     try:
+
+        Path(destination).parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
 
         urllib.request.urlretrieve(url,destination)
 
