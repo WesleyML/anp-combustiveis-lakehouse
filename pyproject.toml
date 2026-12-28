@@ -7,6 +7,11 @@ name = "anp-combustiveis"
 version = "0.1.0"
 description = "Projeto ANP Combustíveis Lakehouse"
 requires-python = ">=3.10"
+dependencies = [
+    "requests",
+    "beautifulsoup4",
+    "pypdl"
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
