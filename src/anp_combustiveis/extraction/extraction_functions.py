@@ -3,10 +3,8 @@ from pathlib import Path
 from anp_combustiveis.utils.logger import get_logger
 from delta.tables import DeltaTable
 from pyspark.sql import functions as F, DataFrame
-from anp_combustiveis.config.settings import Settings
 
 logger = get_logger(__name__)
-settings = Settings(catalog=dbutils.widgets.get("catalog"))
 
 
 def download_file(url: str, destination: str, max_retries: int = 5, segments: int = 5) -> list[str]:
@@ -38,12 +36,11 @@ def download_file(url: str, destination: str, max_retries: int = 5, segments: in
         logger.warning(f"Erro no download. URL: {url}")
         return "ERROR", Exception 
 
-def get_file_urls_by_status(spark, granularity_level: str, status:list[str]) -> DataFrame:
+def get_file_urls_by_status(spark, table_name: str, granularity_level: str, status:list[str]) -> DataFrame:
 
     try:
         
         logger.info(f"Iniciando recuperação URLs de arquivos {granularity_level} para download ")
-        table_name = settings.control_files
 
         urls = (spark.table(table_name)
                      .filter(
@@ -53,7 +50,7 @@ def get_file_urls_by_status(spark, granularity_level: str, status:list[str]) -> 
                      .select("url")
                 )
         
-        logger.info(f"Iniciando recuperação das URLs para download dos arquivos. Granularidade: {granularity_level}")
+        logger.info(f"Sucesso na recuperação das URLs para download dos arquivos. Granularidade: {granularity_level}")
 
         return urls
 
@@ -61,12 +58,10 @@ def get_file_urls_by_status(spark, granularity_level: str, status:list[str]) -> 
         logger.exception(f"Erro na recuperação das URLs para download dos arquivos. Granularidade: {granularity_level}")
         raise
 
-def update_download_status(spark, url: str, status: str, destination: str, error_message: str=None) -> None:
+def update_download_status(spark, table_name: str, url: str, status: str, destination: str, error_message: str=None) -> None:
 
     try:
         logger.info(f"Iniciando update de status na tabela control_files. URL:{url}")
-
-        table_name = settings.control_files
 
         delta_table = DeltaTable.forName(spark, table_name)
 

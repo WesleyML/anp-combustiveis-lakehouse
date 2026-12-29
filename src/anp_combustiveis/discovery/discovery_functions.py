@@ -4,10 +4,8 @@ from delta.tables import DeltaTable
 from pyspark.sql.types import StructType, StructField, StringType , TimestampType,BooleanType
 from datetime import datetime, timezone
 from anp_combustiveis.utils.logger import get_logger
-from anp_combustiveis.config.settings import Settings
 
 
-settings = Settings(catalog=dbutils.widgets.get("catalog"))
 logger = get_logger(__name__)
 
 
@@ -68,12 +66,11 @@ def filter_links(links: list[str], *padroes: str , operador: callable = all) -> 
 
 
 
-def insert_discovered_files(spark, urls: list, granularity_level: str) -> None:
+def insert_discovered_files(spark, table_name: str, urls: list, granularity_level: str) -> None:
 
     try:
         logger.info(f"Iniciando insert dos novos links descobertos na tabela control_files. Granularidade: {granularity_level}")
 
-        table_name = settings.control_files
         urls = list(dict.fromkeys(urls))
 
         if not urls:
