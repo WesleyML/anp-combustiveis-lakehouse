@@ -1,7 +1,6 @@
 from pyspark.sql import functions as F
 import re
 from anp_combustiveis.config.settings import Settings
-from anp_combustiveis.utils.utils_functions import normalize_name, unzip
 settings = Settings(catalog=dbutils.widgets.get("catalog"))
 
 
@@ -12,13 +11,7 @@ def discovery_arq_zip_anp(spark, table_name):
 
 def unzip_arq_anp():
 
-    path_tmp = "/tmp/extract"
-
-    arq_zip = discovery_arq_zip_anp(spark,f"{settings.control}.extraction_files")
-
-    for arq in arq_zip.toLocalIterator():
-        path_dest = arq.file_path[:-1]
-        unzip(arq.file_path,path_tmp,path_dest)
+    return
 
 
 
@@ -36,8 +29,6 @@ def read_csv(spark, path: str):
 
 
 
-def normalize_column_name_df(df):
-    for column in df.columns:
-        
+def normalize_column_name(name: str) -> str:
+    return '_'.join(re.sub(r'[^a-zA-Z0-9]',' ',name.lower()).split())
 
-    #df.write.mode
